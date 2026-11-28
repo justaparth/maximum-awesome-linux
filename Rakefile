@@ -23,7 +23,7 @@ end
 def link_file(original_filename, symlink_filename)
   original_path = File.expand_path(original_filename)
   symlink_path = File.expand_path(symlink_filename)
-  if File.exists?(symlink_path)
+  if File.exist?(symlink_path)
     # Symlink already configured properly. Leave it alone.
     return if File.symlink?(symlink_path) and File.readlink(symlink_path) == original_path
     # Never move user's files without creating backups first
@@ -33,7 +33,7 @@ def link_file(original_filename, symlink_filename)
       if number > 1
         backup_path = "#{backup_path}#{number}"
       end
-      if File.exists?(backup_path)
+      if File.exist?(backup_path)
         number += 1
         next
       end
@@ -85,7 +85,6 @@ namespace :install do
   # instructions from http://www.webupd8.org/2011/04/solarized-must-have-color-paletter-for.html
   desc 'Install Solarized and fix ls'
   task :solarized, :arg1 do |t, args|
-    args[:arg1] = "dark" unless ["dark", "light"].include? args[:arg1]
     color = ["dark", "light"].include?(args[:arg1]) ? args[:arg1] : "dark"
 
     step 'solarized'
@@ -96,7 +95,7 @@ namespace :install do
 
     step 'fix ls-colors'
     Dir.chdir do
-      sh "wget --no-check-certificate https://raw.github.com/seebi/dircolors-solarized/master/dircolors.ansi-#{color}"
+      sh "wget https://raw.githubusercontent.com/seebi/dircolors-solarized/master/dircolors.ansi-#{color}"
       sh "mv dircolors.ansi-#{color} .dircolors"
       sh 'eval `dircolors .dircolors`'
     end
